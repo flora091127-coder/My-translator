@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Translator</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #fafafa; }
+  .container { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0px 2px 8px rgba(0,0,0,0.1); }
+  input, button { padding: 10px; margin: 10px 0; width: 100%; box-sizing: border-box; }
+  button { background-color: #007bff; color: white; border: none; cursor: pointer; }
+  button:hover { background-color: #0056b3; }
+  h1 { text-align: center; }
+  p#result { font-size: 1.2em; font-weight: bold; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Translator</h1>
+  <input type="text" id="word" placeholder="Type English phrase" />
+  <button id="translateBtn">Translate to Korean</button>
+  <p id="result"></p>
+</div>
+
+<script>
+  // Translations object
+  const translations = {
+    "hi": "ㅎㅇ / 하이",
+    "ty": "ㄱㅅ / 땡큐",
+    "talking stage": "썸",
+    "omg": "헐",
+    "67": "그냥그래",
+    "cute guys": "존잘",
+    "rizz": "꼬심력/ 카리스마",
+    "aura": "아우라 / 간지",
+    "cap": "구라",
+    "lowkey": "은근히",
+    "cringe": "오글거림 / 쪽팔림",
+    "bussin'": "존맛",
+    "fr": "ㄹㅇ / 레알",
+    "sigma": "쿨한",
+    "bombastic side eye": "뭐래",
+    "bet": "GMG",
+    "crush": "짝남 / 짝녀",
+    "player": "어장남 / 어장녀",
+    "tea": "썰",
+    "ghost": "잠수타다",
+    "legit": "진짜로",
+    "lit": "쩐다",
+    "dope": "쩐다",
+    "flex": "플랙스",
+    "noisy eater": "쩝쩝박사",
+    "crickey": "헐",
+    "fire": "지렸다",
+    "vibe": "느좋",
+    "tbh": "솔까",
+    "sendy": "원샷",
+    "slay": "미쳤다",
+    "yummy": "야르",
+    "ts": "이거",
+    "ifykyk": "아는 사람만 알지",
+    "hn": "ㄴㄴ",
+    "hy": "ㄱㄱ/ㅇㅇ",
+    "nty": "괜찮아",
+    "lmao": "너무 웃겨서 도티낳음",
+    "crodie": "찐친",
+    "bro": "야",
+    "lwk": "stylish 꾸안꾸",
+    "workout done": "오운완",
+    "peak life": "갓생",
+    "own fault": "스불재",
+    "nice to meet you": "만반잘부",
+    "skibidi": "괜찮다",
+    "for sure(fs)": "당연",
+    "real": "ㄹㅇ"
+  };
+
+  // Normalize input
+  function normalize(str) {
+    return str.trim().toLowerCase();
+  }
+
+  // Translate function
+  function translate() {
+    const input = normalize(document.getElementById("word").value);
+    const resultP = document.getElementById("result");
+    if (!input) {
+      resultP.textContent = "";
+      return;
+    }
+    resultP.textContent = translations[input] || "Not found";
+  }
+
+  document.getElementById("translateBtn").addEventListener("click", translate);
+</script>
+</body>
+</html>

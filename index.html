@@ -5,21 +5,6 @@
 <title>Translator</title>
 <style>
   body { font-family: Arial, sans-serif; padding: 20px; background: #fafafa; }
-  .container { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0px 2px 8px rgba(0,0,0,0.1); }
-  input, button { padding: 10px; margin: 10px 0; width: 100%; box-sizing: border-box; }
-  button { background-color: #007bff; color: white; border: none; cursor: pointer; }
-  button:hover { background-color: #0056b3; }
-  h1 { text-align: center; }
-  p#result { font-size: 1.2em; font-weight: bold; margin-top: 10px; }
-</style>
-</head>
-<body>
-<div class="container">
-  <h1>Translator</h1>
-  <input type="text" id="word" placeholder="Type English phrase" />
-  <button id="translateBtn">Translate to Korean</button>
-  <p id="result"></p>
-</div>
 
 <script>
   // Translations object
@@ -73,22 +58,6 @@
     "for sure(fs)": "당연",
     "real": "ㄹㅇ"
   };
-
-  // Normalize input
-  function normalize(str) {
-    return str.trim().toLowerCase();
-  }
-
-  // Translate function
-  function translate() {
-    const input = normalize(document.getElementById("word").value);
-    const resultP = document.getElementById("result");
-    if (!input) {
-      resultP.textContent = "";
-      return;
-    }
-    resultP.textContent = translations[input] || "Not found";
-  }
 
   document.getElementById("translateBtn").addEventListener("click", translate);
 </script>
